@@ -18,16 +18,12 @@ name: Ecosystem Drift Canary
 # pattern, so the signal lands where the shell maintainers see it.
 #
 # Modeled on conformance-nightly.yml (HEAD toolchain build + uv venv) and
-# release.yml (the toolchain tarball recipe). Scheduled + manual dispatch
-# ONLY; never per-PR, never on push — it is purely additive and cannot
-# affect existing CI.
+# release.yml (the toolchain tarball recipe). Manual dispatch ONLY; never
+# per-PR, never on push — it is purely additive and cannot affect existing
+# CI. The daily schedule was dropped when Chelis went unmaintained: a frozen
+# HEAD re-tested against moving shell mains only reports drift nobody fixes.
 
 on:
-  schedule:
-    # 09:00 UTC daily. Staggered off the 07:00 heavy-e2e / conformance
-    # nightlies and the 08:00 shell nightlies so the canary's HEAD build
-    # does not contend with them for the org's runner pool.
-    - cron: "0 9 * * *"
   workflow_dispatch:
 
 permissions:
@@ -60,7 +56,7 @@ jobs:
         uses: actions/checkout@v6
 
       # apt-get under retry (scripts/ci_apt_get.py): a transient apt mirror
-      # reset would otherwise flake this scheduled canary with no code change.
+      # reset would otherwise flake this canary with no code change.
       - name: Install C dependencies
         run: python3 scripts/ci_apt_get.py gcc libopenblas-dev
 
@@ -435,7 +431,7 @@ jobs:
       # Kept as inline apt-get (no scripts/ci_apt_get.py retry): this drift
       # leg checks out the SHELL repo (path: shell) and pulls chelis as a
       # built ARTIFACT, not a chelis checkout, so the in-repo helper is not on
-      # disk here. Only two small packages; a scheduled canary, not a gate.
+      # disk here. Only two small packages; a dispatched canary, not a gate.
       - name: Install C dependencies
         if: matrix.type == 'reef' || matrix.type == 'cargo' || matrix.type == 'docker'
         run: sudo apt-get update && sudo apt-get install -y gcc libopenblas-dev

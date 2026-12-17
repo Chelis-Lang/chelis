@@ -748,7 +748,7 @@ Pull-request execution reach remains the largest immediate gap:
 | `chelis-types::issue_1294_standard_lowerings` | Behavioral replacement is selected by the candidate standing manifest, in addition to broader dtype closure |
 | rejected-cells corpus | Selected by `ci-fast` and reached by the daily/manual broad jobs |
 | Phase 3 gate contract | Selected by `ci-fast` and reached by the daily/manual broad jobs |
-| wire and bindings capacity censuses | Absent from `ci-fast`; executed by the daily/manual heavy-E2E dtype Phase 0-3 job |
+| wire and bindings capacity censuses | Absent from `ci-fast`; executed by the weekly/manual heavy-E2E dtype Phase 0-3 job |
 | §C7.5 standing-liveness canary | Daily/manual workflow checks every standing row on `main`; PRs retain the offline source/construction boundary only |
 | newly added or changed package integration target | Required change-owned shards landed in chelis#2019 and passed merged-main acceptance; representative hosted cost trials remain under chelis#1824 |
 

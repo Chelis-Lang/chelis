@@ -749,8 +749,7 @@ the staged manual Decimal fixtures remain outside this oracle; no Phase 3
 value cell is hidden behind `#[ignore]`.
 
 **Continuous execution:** the authoritative Phase 2 command runs in the
-`Faithful Observation Phase 2 Oracle` job of `heavy-e2e.yml`, daily at
-03:17 UTC and on manual dispatch. It is absent from ordinary PR and main-push
+`Faithful Observation Phase 2 Oracle` job of `heavy-e2e.yml`, weekly on Sundays at 03:17 UTC and on manual dispatch. It is absent from ordinary PR and main-push
 CI. The nightly report requires this independent worker and every other
 extended-validation worker to succeed. `scripts/test_ci_cadence.py` guards
 cadence and execution; `scripts/test_gate.py` retains the command, toolchain,

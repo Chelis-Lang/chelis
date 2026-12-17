@@ -16,10 +16,8 @@ name: SMT Full Prove
 # ci.yml. See docs/smt_build_setup.md.
 
 on:
-  schedule:
-    # 09:00 UTC daily, staggered after the existing Hull and Heavy E2E
-    # nightlies so the shared runner pool is not hit all at once.
-    - cron: "0 9 * * *"
+  # Manual dispatch only. The nightly schedule was dropped once Chelis stopped
+  # being maintained: it only re-tested a frozen main.
   workflow_dispatch:
 
 concurrency:

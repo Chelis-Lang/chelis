@@ -226,8 +226,8 @@ macOS across two disjoint hash partitions. Shard 2 also runs the Metal smoke
 probe. The `macos-ownership-ledger` job runs the ownership-ledger targets, which
 require their packages' `ownership-ledger` feature. The stable `macos-smoke`
 aggregate requires both shards and that job, and serves as the macOS signal in
-`.github/workflows/macos-nightly.yml` (daily 04:17 UTC and
-manual dispatch only). Push the branch and dispatch this workflow on that branch
+`.github/workflows/macos-nightly.yml` (manual dispatch
+only). Push the branch and dispatch this workflow on that branch
 for a Mac validation result; ordinary PR CI does not run it. Note in
 the PR that local validation was blocked by this failure mode.
 

@@ -872,7 +872,7 @@ NON_GATE_WORKFLOWS = {
     "release.yml",
     "conformance.yml",
     "conformance-nightly.yml",
-    # The ecosystem drift canary is a scheduled cross-repo workflow that
+    # The ecosystem drift canary is a manually dispatched cross-repo workflow that
     # builds chelis HEAD and runs each downstream shell's gate against it.
     # It runs nothing the per-PR gate owns and never runs on PR/push, so it
     # is out of the gate.py quartet scope by design.
@@ -4013,10 +4013,10 @@ class SmtCiSplitTests(unittest.TestCase):
         self.assertTrue(SMT_FULL_PROVE_YML.is_file(), "missing SMT full workflow")
         text = SMT_FULL_PROVE_YML.read_text()
         required = [
-            # Nightly + manual only (the PR trigger was removed: the ~46m
-            # corpus is too heavy for the per-PR path and is not a required
-            # check; the per-PR cvc5 signal is ci.yml's fast smoke).
-            "schedule:",
+            # Manual dispatch only (no PR trigger: the ~46m corpus is too
+            # heavy for the per-PR path and is not a required check; the
+            # nightly schedule was dropped when Chelis stopped being
+            # maintained).
             "workflow_dispatch:",
             "shared-key: smt-smt-build",
             "cargo test -p chelis-prove --features smt",

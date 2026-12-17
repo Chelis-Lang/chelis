@@ -16,7 +16,7 @@ in-repository mismatch unavailable through ordinary APIs and makes a malformed
 foreign carrier fail before data access.
 
 The Phase 1 composite runs in the dedicated
-`runtime-representation-phase0-oracle` job in `heavy-e2e.yml`, daily at 03:17
+`runtime-representation-phase0-oracle` job in `heavy-e2e.yml`, weekly on Sundays at 03:17
 UTC and on manual dispatch, with a 145-minute timeout: the 120-minute oracle
 budget plus 25 minutes for cold environment setup. The stable job identity
 predates Phase 1; its display name and command identify the current inherited

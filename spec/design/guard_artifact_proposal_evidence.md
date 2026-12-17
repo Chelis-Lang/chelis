@@ -225,8 +225,8 @@ Checked on `main` at `8d1293f31`:
 | `chelis-types::issue_1294_standard_lowerings` | Absent from current `ci-fast`; reached by the broader dtype builtin atom closure and selected to enter the standing manifest for ordinary PR ownership |
 | `issue_687_rejected_cells_corpus` | Present in `.config/ci-test-targets.toml` and reached by daily/manual broad jobs |
 | `phase3_gate_contract` | Present in `.config/ci-test-targets.toml` and reached by daily/manual broad jobs |
-| `capacity_census_wire` | Absent from `ci-fast`; executed by the daily/manual heavy-E2E dtype Phase 0-3 oracle |
-| `capacity_census_bindings` | Absent from `ci-fast`; executed by the daily/manual heavy-E2E dtype Phase 0-3 oracle |
+| `capacity_census_wire` | Absent from `ci-fast`; executed by the weekly/manual heavy-E2E dtype Phase 0-3 oracle |
+| `capacity_census_bindings` | Absent from `ci-fast`; executed by the weekly/manual heavy-E2E dtype Phase 0-3 oracle |
 | §C7.5 `loud-unsupported-nightly.yml` | Daily/manual standing-liveness owner on `main`; first default-branch run `34765689930` passed on `da11a6fa3` in 10m45s without opening a failure issue |
 | current rejection-issue validator | Runs in `ci.yml` against the standing manifest |
 | new/changed integration target outside the current standing manifest | Automatically reached by full Linux nightly; omitted from regular PR execution until the exact change-owned lane lands |

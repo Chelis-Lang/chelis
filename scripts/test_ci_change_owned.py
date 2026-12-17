@@ -29,7 +29,7 @@ from scripts import runtime_representation_oracle
 OWNER = {
     "workflow": "heavy-e2e.yml",
     "job": "full-workspace",
-    "cadence": "daily 03:17 UTC and workflow_dispatch",
+    "cadence": "weekly Sunday 03:17 UTC and workflow_dispatch",
     "reason": "real build path is nightly-owned",
     "tracking_issue": "chelis#1824",
 }
@@ -971,7 +971,7 @@ class SchemaTests(unittest.TestCase):
         ):
             self.assertEqual(owner.workflow, "heavy-e2e.yml")
             self.assertIn(owner.job, {"full-workspace", owned.MODULE_ORACLES_JOB})
-            self.assertEqual(owner.cadence, "daily 03:17 UTC and workflow_dispatch")
+            self.assertEqual(owner.cadence, "weekly Sunday 03:17 UTC and workflow_dispatch")
         self.assertEqual(
             sum(
                 owner.tracking_issue == "chelis#1824"
@@ -1009,7 +1009,7 @@ class SchemaTests(unittest.TestCase):
         heavy = (root / ".github/workflows/heavy-e2e.yml").read_text()
         self.assertIn("\n  full-workspace:\n", heavy)
         self.assertIn(f"\n  {owned.MODULE_ORACLES_JOB}:\n", heavy)
-        self.assertIn('cron: "17 3 * * *"', heavy)
+        self.assertIn('cron: "17 3 * * 0"', heavy)
         heavy_rule = next(
             rule
             for rule in config.path_rules
@@ -1110,7 +1110,7 @@ class SchemaTests(unittest.TestCase):
             (
                 "heavy-e2e.yml",
                 "runtime-extent-oracle",
-                "daily 03:17 UTC and workflow_dispatch",
+                "weekly Sunday 03:17 UTC and workflow_dispatch",
                 "chelis#729",
             ),
         )
@@ -1135,7 +1135,7 @@ class SchemaTests(unittest.TestCase):
                     (
                         "heavy-e2e.yml",
                         "dtype-phase3-oracle",
-                        "daily and workflow_dispatch",
+                        "weekly and workflow_dispatch",
                         "chelis#2048",
                     ),
                 )
@@ -1447,7 +1447,7 @@ class SchemaTests(unittest.TestCase):
             "scripts/runtime_representation_phase1.py": (
                 "heavy-e2e.yml",
                 "runtime-representation-phase0-oracle",
-                "daily 03:17 UTC and workflow_dispatch",
+                "weekly Sunday 03:17 UTC and workflow_dispatch",
                 "chelis#893",
             ),
             "scripts/test_runtime_representation_phase1.py": (
@@ -1459,7 +1459,7 @@ class SchemaTests(unittest.TestCase):
             "scripts/runtime_representation_phase2.py": (
                 "heavy-e2e.yml",
                 "runtime-representation-phase0-oracle",
-                "daily 03:17 UTC and workflow_dispatch",
+                "weekly Sunday 03:17 UTC and workflow_dispatch",
                 "chelis#893",
             ),
             "scripts/test_runtime_representation_phase2.py": (
@@ -1477,19 +1477,19 @@ class SchemaTests(unittest.TestCase):
             "scripts/unrepresentable_domain_oracle.py": (
                 "heavy-e2e.yml",
                 "integration-support",
-                "daily 03:17 UTC and workflow_dispatch",
+                "weekly Sunday 03:17 UTC and workflow_dispatch",
                 "chelis#908",
             ),
             "spec/design/runtime_representation_phase1_tests.json": (
                 "heavy-e2e.yml",
                 "runtime-representation-phase0-oracle",
-                "daily 03:17 UTC and workflow_dispatch",
+                "weekly Sunday 03:17 UTC and workflow_dispatch",
                 "chelis#893",
             ),
             "spec/design/runtime_representation_phase2_tests.json": (
                 "heavy-e2e.yml",
                 "runtime-representation-phase0-oracle",
-                "daily 03:17 UTC and workflow_dispatch",
+                "weekly Sunday 03:17 UTC and workflow_dispatch",
                 "chelis#893",
             ),
         }
@@ -1770,7 +1770,7 @@ class SchemaTests(unittest.TestCase):
             "scripts/capacity_census_wire_invocation_owners.py": (
                 "heavy-e2e.yml",
                 "dtype-phase3-oracle",
-                "daily and workflow_dispatch",
+                "weekly and workflow_dispatch",
                 "chelis#2048",
             ),
             "scripts/test_capacity_census_wire_invocation_owners.py": (
@@ -1815,7 +1815,7 @@ class SchemaTests(unittest.TestCase):
             "scripts/capacity_census_cache_publication.py": (
                 "heavy-e2e.yml",
                 "dtype-phase3-oracle",
-                "daily and workflow_dispatch",
+                "weekly and workflow_dispatch",
                 "chelis#1730",
             ),
             "scripts/test_capacity_census_cache_publication.py": (
@@ -2509,7 +2509,7 @@ class PlanningTests(unittest.TestCase):
         command = 'cargo test -p chelis-prove --features "smt z3" --test cross_engine_oracle'
         self.assertEqual((owner.workflow, owner.job, owner.cadence, owner.tracking_issue),
                          ("smt-full-prove.yml", "full-smt-prove",
-                          "daily 09:00 UTC and workflow_dispatch", "chelis#3974"))
+                          "workflow_dispatch", "chelis#3974"))
         self.assertIn(command, owner.reason)
         self.assertIn(command, (root / ".github/workflows" / owner.workflow).read_text())
 

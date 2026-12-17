@@ -114,7 +114,7 @@ To refresh after a deliberate compiler-semantics change:
 3. Re-run the gate (step "the acceptance oracle" above) and the unit tests; the
    `git diff` on this directory is the reviewable corpus refresh.
 
-The weekly nightly (`conformance-nightly.yml`) runs a fresh 2,000-check and
+On manual dispatch, `conformance-nightly.yml` runs a fresh 2,000-check and
 200-eval campaign with a date-derived seed against the live Hull reference,
 catching regressions only a new program would expose and re-validating the
 freeze.

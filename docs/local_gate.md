@@ -23,7 +23,7 @@ python3 scripts/gate.py --list                 # the canonical command list with
 pushed candidate owns routine PR validation and must pass before
 ready-for-review. `--validation` is an optional way to reproduce checks on the
 developer's machine; no per-PR run is required. The full workspace and broad
-phase oracles run in `heavy-e2e.yml` daily at 03:17 UTC and on manual
+phase oracles run in `heavy-e2e.yml` weekly on Sundays at 03:17 UTC and on manual
 dispatch. Passing PR checks does not certify those phase acceptance oracles;
 dispatch them on the candidate when claiming completion. The PR test worker
 calls `python3 scripts/gate.py ci-fast`: every default-feature lib/bin unit
@@ -262,8 +262,8 @@ stage was skipped, not silently empty. On macOS it compiles test-authored C
 fixtures with Apple clang, which is no portability evidence;
 [`ci_validation.md`](ci_validation.md) records where GCC sees them.
 
-The workspace nextest stage is CI-owned. Mac workspace validation runs daily at
-04:17 UTC in `macos-nightly.yml` and on manual dispatch; it is not a required
+The workspace nextest stage is CI-owned. Mac workspace validation runs on manual
+dispatch of `macos-nightly.yml`; it is not a required
 PR check, so dispatch it on the branch for Mac-specific changes.
 [`local_macos_environment.md`](local_macos_environment.md) explains why the
 workspace suite does not belong in the local loop on macOS.
@@ -293,14 +293,14 @@ Doctests only run where something invokes them: the canonical gate invokes
 doctests for `chelis-types`, `chelis-compiler-api`, and `chelis-pipeline-core`.
 The `backend-sanitizers` job also runs `cargo test -p chelis-backend-c --lib`
 and an explicit `--doc` invocation. Full backend sanitizer integrations run
-nightly in `heavy-e2e.yml`. A `compile_fail` oracle in another crate runs
+weekly in `heavy-e2e.yml`. A `compile_fail` oracle in another crate runs
 nowhere until that crate gains an equivalent invocation in the same change set.
 
 ### The unrepresentable-domain oracle
 
 `scripts/unrepresentable_domain_oracle.py` is chelis#908's authoritative
 completion oracle, and the tracker requires every fix in that class to run it
-continuously. The full command runs in `heavy-e2e.yml` daily at 03:17 UTC or on
+continuously. The full command runs in `heavy-e2e.yml` weekly on Sundays at 03:17 UTC or on
 manual dispatch, not in the required PR integration job. Acceptance is exit 0
 with a final `ORACLE: PASS` line.
 

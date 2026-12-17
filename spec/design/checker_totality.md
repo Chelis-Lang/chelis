@@ -1024,7 +1024,7 @@ top-level forms and [03-PROG-2] states the rejection contract.
 
 The authoritative oracle is [#908]'s
 `scripts/unrepresentable_domain_oracle.py`, run by `scripts/gate.py`'s
-`integration` support stage (`heavy-e2e.yml` nightly/manual
+`integration` support stage (`heavy-e2e.yml` weekly/manual
 `integration-support` worker) and by its optional `--validation` subset. It executes
 `crates/chelis-compiler-api/tests/phase3_stamped_ingress.rs` as one of its
 obligations; that suite is evidence, not a second oracle. The suite's
