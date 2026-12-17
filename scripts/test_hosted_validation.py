@@ -69,8 +69,7 @@ def assert_hosted_coverage(test, workflow, nightly):
     test.assertNotIn("macos-workspace-shard", jobs)
     test.assertNotIn("smt-build-darwin-arm64", jobs)
     triggers = nightly[True]  # PyYAML YAML 1.1 reads the Actions key `on` as True.
-    test.assertEqual(set(triggers), {"schedule", "workflow_dispatch"})
-    test.assertEqual(triggers["schedule"], [{"cron": "17 4 * * *"}])
+    test.assertEqual(set(triggers), {"workflow_dispatch"})
     jobs = nightly["jobs"]
     test.assertEqual(jobs["smt-build-darwin-arm64"]["timeout-minutes"], 60)
     test.assertNotIn("if", jobs["smt-build-darwin-arm64"])

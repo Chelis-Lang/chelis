@@ -1,10 +1,9 @@
 name: macOS Nightly Validation
 
-# Mac coverage is nightly and manually dispatchable. Releases validate their
-# own Darwin artifacts in release.yml. Ordinary PRs and main pushes use Linux.
+# Mac coverage is manual dispatch only: the project is unmaintained and the
+# schedule only re-tested a frozen main. Releases validate their own Darwin
+# artifacts in release.yml. Ordinary PRs and main pushes use Linux.
 on:
-  schedule:
-    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:

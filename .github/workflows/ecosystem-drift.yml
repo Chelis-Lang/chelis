@@ -18,16 +18,12 @@ name: Ecosystem Drift Canary
 # pattern, so the signal lands where the shell maintainers see it.
 #
 # Modeled on conformance-nightly.yml (HEAD toolchain build + uv venv) and
-# release.yml (the toolchain tarball recipe). Scheduled + manual dispatch
-# ONLY; never per-PR, never on push — it is purely additive and cannot
-# affect existing CI.
+# release.yml (the toolchain tarball recipe). Manual dispatch ONLY; never
+# per-PR, never on push — it is purely additive and cannot affect existing
+# CI. The daily schedule was dropped when Chelis went unmaintained: a frozen
+# HEAD re-tested against moving shell mains only reports drift nobody fixes.
 
 on:
-  schedule:
-    # 09:00 UTC daily. Staggered off the 07:00 heavy-e2e / conformance
-    # nightlies and the 08:00 shell nightlies so the canary's HEAD build
-    # does not contend with them for the org's runner pool.
-    - cron: "0 9 * * *"
   workflow_dispatch:
 
 permissions:

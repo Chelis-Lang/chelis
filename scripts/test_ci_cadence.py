@@ -136,7 +136,6 @@ def assert_extended(test, pr, nightly):
     test.assertEqual(
         nightly[True],
         {
-            "schedule": [{"cron": "17 3 * * *"}],
             "workflow_dispatch": {
                 "inputs": {
                     "validation_scope": {

@@ -499,7 +499,7 @@ top-level role restriction at all.
 **The oracle is `scripts/unrepresentable_domain_oracle.py`**, wired into
 `scripts/gate.py`'s `integration` stage and its optional `--validation` subset.
 Hosted CI runs that stage in the `integration-support` matrix of
-`heavy-e2e.yml`, daily at 03:17 UTC and on manual dispatch. Ordinary PRs
+`heavy-e2e.yml`, on manual dispatch. Ordinary PRs
 do not run this exhaustive oracle.
 That stage rather than `lint-and-unit` because two obligations run `cargo
 nextest`, which the `lint-rust` worker deliberately does not install.

@@ -252,8 +252,8 @@ without a separate moving PyPI bootstrap.
 
 ### Darwin validation cadence
 
-`macos-nightly.yml` owns `smt-build-darwin-arm64`: daily at 04:17 UTC and
-manual dispatch on a chosen branch, with a 60-minute timeout for cold cvc5 builds.
+`macos-nightly.yml` owns `smt-build-darwin-arm64`: manual dispatch on a
+chosen branch, with a 60-minute timeout for cold cvc5 builds.
 Ordinary PRs and main pushes run no Darwin builds. The prebuilt producer's daily
 01:17 UTC run fills missing Darwin assets before validation; manual dispatch can
 force a rebuild. Relevant main pushes can produce Linux assets only. Release

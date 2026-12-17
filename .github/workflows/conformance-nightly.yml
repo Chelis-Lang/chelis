@@ -22,10 +22,9 @@ name: Hull Conformance Nightly
 # never on push.
 
 on:
-  schedule:
-    # 07:00 UTC every Sunday. Weekly, off-peak; the per-PR frozen gate is the
-    # daily/per-change guard, so this fresh-program supplement runs weekly.
-    - cron: "0 7 * * 0"
+  # Manual only. The weekly schedule was dropped once Chelis stopped being
+  # maintained: Hull pins =0.19.1 against a 0.23.1 HEAD, so the fresh campaign
+  # cannot pass until Hull is cascaded. The per-PR frozen gate is unchanged.
   workflow_dispatch:
 
 permissions:
