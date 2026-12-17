@@ -1,7 +1,6 @@
 name: Linux Extended Validation
 
-# Manual exhaustive coverage; the nightly schedule was dropped once Chelis
-# stopped being maintained. The full workspace pass deliberately
+# Weekly/manual exhaustive coverage. The full workspace pass deliberately
 # includes PR tests as well as expensive integrations; no default filter
 # can hide a newly added target. It executes as four disjoint nextest hash
 # partitions of that one unfiltered selection, so every listed test still
@@ -11,6 +10,10 @@ name: Linux Extended Validation
 # Feature and phase oracles retain their own
 # acceptance commands. All ignored tests still need explicit/manual owners.
 on:
+  schedule:
+    # Weekly (Sunday) keeps a full main run inside the 14-day JUnit
+    # retention that PR Package Expansion reads as its failure baseline.
+    - cron: "17 3 * * 0"
   workflow_dispatch:
     inputs:
       validation_scope:

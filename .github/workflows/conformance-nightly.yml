@@ -1,13 +1,13 @@
 name: Hull Conformance Nightly
 
-# A LIGHTENED WEEKLY fresh Hull conformance campaign. The PRIMARY regression
+# A LIGHTENED, manually dispatched fresh Hull conformance campaign. The PRIMARY regression
 # guard is the per-PR gate (conformance.yml): it replays the frozen, fixed
 # ~1,500-program slice against every PR and is cheap. This workflow is a
 # SUPPLEMENT that draws NEW programs the frozen slice never sees and compares
 # them against the LIVE Hull reference, catching a regression only a new program
 # would expose; it also re-validates the freeze. The fresh campaign is no longer
 # a heavyweight daily >=10k sweep (the per-PR frozen gate already proves
-# soundness on every change) -- it runs weekly at a reduced program count.
+# soundness on every change) -- it runs at a reduced program count.
 #
 # Unlike the per-PR gate (no Hull process, frozen-Hull-verdict comparison), this
 # workflow is the ONE place a Hull process runs: it checks out Hull at its pinned
@@ -18,7 +18,7 @@ name: Hull Conformance Nightly
 # failing gate while a deliberate compiler semantics change is a reviewable
 # corpus refresh.
 #
-# Modeled on heavy-e2e.yml: scheduled cron + manual dispatch ONLY, never per-PR,
+# Modeled on heavy-e2e.yml: manual dispatch ONLY, never per-PR,
 # never on push.
 
 on:

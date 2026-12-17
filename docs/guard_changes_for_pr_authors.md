@@ -156,8 +156,8 @@ request. An unrun count is coverage the lane did not reach, never evidence of
 a pass, and it is the number to cite when a claim needs the coverage the
 expansion did not deliver. A report that says it had no usable baseline has
 classified nothing: it is not clean. When the message is that no run retains
-every artifact, redispatch once a complete nightly exists; when it is that no
-run is contained in the candidate's base, a later nightly is further away
+every artifact, redispatch once a complete weekly run exists; when it is that no
+run is contained in the candidate's base, a later weekly run is further away
 rather than nearer, so update the candidate's base instead, under the rules
 above.
 

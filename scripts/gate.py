@@ -37,7 +37,7 @@ retain their existing selections. The separate `ci-fast` stage builds product
 prerequisites and runs units plus the reviewed Cargo integration targets through
 `scripts/ci_test_targets.py`; it is intentionally absent from STAGE_ORDER so the
 full/manual gate does not execute a redundant subset. Full Linux and broad
-phase-oracle validation runs in heavy-e2e.yml nightly or by manual dispatch;
+phase-oracle validation runs in heavy-e2e.yml weekly or by manual dispatch;
 Mac coverage runs in macos-nightly.yml. PR success does not certify those oracles.
 The workspace execution stays out of `--validation` because the mass first-exec burst
 can wedge assessment on a Mac workstation (docs/local_macos_environment.md).

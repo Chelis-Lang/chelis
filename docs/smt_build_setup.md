@@ -113,7 +113,7 @@ before reaching its proof steps.
 
 ### c-earchin ecosystem canary
 
-The scheduled `ecosystem-drift.yml` toolchain enables `distribution`, the
+The `ecosystem-drift.yml` toolchain enables `distribution`, the
 release feature bundle with SMT, the sealed runtime and the Clarabel provider.
 Its cvc5 source build uses the release prerequisites, transient-fetch retry
 wrapper, and 75-minute build budget. Before uploading the toolchain, the job

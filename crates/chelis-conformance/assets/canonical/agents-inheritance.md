@@ -456,7 +456,7 @@ python3 scripts/gate.py --list         # the canonical command list with ownersh
   of a non-documentation change; trivial changes may warrant focused tests or none.
   `--fast` passing means "no unrouted path and no failing tripwire in my tree", not
   "CI will accept this". CI on the pushed candidate owns routine validation, and the
-  workspace suite runs only there and nightly; passing PR checks never certifies a
+  workspace suite runs only there and weekly; passing PR checks never certifies a
   phase acceptance oracle, so dispatch `heavy-e2e.yml` on the candidate when claiming
   completion.
 - Use focused `cargo check -p <crate> --tests` and `cargo nextest run -p <crate>
