@@ -145,7 +145,7 @@ that receipt and the refreshed acknowledgement/changelog checks.
 ### Reading the expansion report
 
 The report differences every observed failure against the newest complete
-nightly default-branch run and reports three disjoint counts: introduced,
+weekly default-branch run and reports three disjoint counts: introduced,
 inherited, and unrun. It is clean when nothing was introduced, so a clean
 report is a real result rather than an absence of coverage, and a red one
 names the rows to act on. Read the counts, not the shard timings. An
@@ -161,7 +161,7 @@ run is contained in the candidate's base, a later weekly run is further away
 rather than nearer, so update the candidate's base instead, under the rules
 above.
 
-The baseline is the newest complete nightly the candidate's base contains,
+The baseline is the newest complete weekly run the candidate's base contains,
 which is usually a few commits behind that base rather than equal to it. Over
 that distance the classification errs in both directions, and only one of them
 is safe. A test that went red on `main` after the baseline is reported as

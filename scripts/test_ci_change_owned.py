@@ -1135,7 +1135,7 @@ class SchemaTests(unittest.TestCase):
                     (
                         "heavy-e2e.yml",
                         "dtype-phase3-oracle",
-                        "daily and workflow_dispatch",
+                        "weekly and workflow_dispatch",
                         "chelis#2048",
                     ),
                 )
@@ -1770,7 +1770,7 @@ class SchemaTests(unittest.TestCase):
             "scripts/capacity_census_wire_invocation_owners.py": (
                 "heavy-e2e.yml",
                 "dtype-phase3-oracle",
-                "daily and workflow_dispatch",
+                "weekly and workflow_dispatch",
                 "chelis#2048",
             ),
             "scripts/test_capacity_census_wire_invocation_owners.py": (
@@ -1815,7 +1815,7 @@ class SchemaTests(unittest.TestCase):
             "scripts/capacity_census_cache_publication.py": (
                 "heavy-e2e.yml",
                 "dtype-phase3-oracle",
-                "daily and workflow_dispatch",
+                "weekly and workflow_dispatch",
                 "chelis#1730",
             ),
             "scripts/test_capacity_census_cache_publication.py": (

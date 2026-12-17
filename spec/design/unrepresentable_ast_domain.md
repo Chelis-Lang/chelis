@@ -440,7 +440,7 @@ This file. All design forks resolved before implementation.
 
 - Python `scripts/unrepresentable_domain_oracle.py` (behavioral) - the
   authoritative oracle, run by `scripts/gate.py`'s `integration` stage
-  (`heavy-e2e.yml` nightly/manual `integration-support` worker) and its `--validation` subset, and locked
+  (`heavy-e2e.yml` weekly/manual `integration-support` worker) and its `--validation` subset, and locked
   there by `scripts/test_gate.py`. Acceptance is exit 0 with a final
   `ORACLE: PASS` line.
 - Python `scripts/test_unrepresentable_domain_oracle.py` (unit tests).
